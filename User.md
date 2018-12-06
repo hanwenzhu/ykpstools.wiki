@@ -36,4 +36,5 @@ else:
     else:
         raise ykpstools.exceptions.GetUsernamePasswordError
 ```
-`load username and password` tries to load the username and password from local `usr.dat` of [![yu-george](https://avatars1.githubusercontent.com/u/7471824?s=20) yu-george / **AutoAuth-YKPS**](https://github.com/yu-george/AutoAuth-YKPS).
+`load username and password` tries to load the username and password from local `usr.dat` of [![yu-george](https://avatars1.githubusercontent.com/u/7471824?s=20&v=4) yu-george / **AutoAuth-YKPS**](https://github.com/yu-george/AutoAuth-YKPS).
+`prompt for username and password` tries to `input` username and `getpass.getpass` for password.
