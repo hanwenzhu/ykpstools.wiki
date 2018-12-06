@@ -1,4 +1,4 @@
-# ykpstools.user.User
+# `ykpstools.user.User`
 `ykpstools.User` is enough to refer to it. Don't get tricked by the title. ;)
 
 It is a class that stores user information and handy functions, mostly related to login or authorization.
@@ -15,12 +15,14 @@ session_args=(): tuple, arguments for requests.Session,
 session_kwargs={}: dict, keyword arguments for requests.Session.
 ```
 
-## Attributes (might or might not be `staticmethod`s or `property`s):
+## Attributes
 `ykpstools.user.User.session`: an instance of `requests.models.Session`, storing all the login cookies. Arguments can be passed in for its initialization through `session_args` and `session_kwargs`.
 
 `ykpstools.user.User.username`: str, stores username. For students, the format usually is something like `s12345`.
 
-`ykpstools.user.User.password`: str, stores password. `username` and `password` are used for login functions. `username` and `password` are determined through [initialization arguments](#initialization-arguments) `load` and `prompt`, in such a way:
+`ykpstools.user.User.password`: str, stores password. `username` and `password` are used for login functions.
+
+`username` and `password` are determined through [initialization arguments](#initialization-arguments) `load` and `prompt`, in such a way:
 ```python
 if load:
     if prompt:
@@ -36,5 +38,10 @@ else:
     else:
         raise ykpstools.exceptions.GetUsernamePasswordError
 ```
-`load username and password` tries to load the username and password from local `usr.dat` of [![yu-george](https://avatars1.githubusercontent.com/u/7471824?s=20&v=4) yu-george / **AutoAuth-YKPS**](https://github.com/yu-george/AutoAuth-YKPS).
-`prompt for username and password` tries to `input` username and `getpass.getpass` for password.
+In the code above, `load username and password` tries to load the username and password from local `usr.dat` of [![yu-george](https://avatars1.githubusercontent.com/u/7471824?s=20&v=4) yu-george / **AutoAuth-YKPS**](https://github.com/yu-george/AutoAuth-YKPS). `prompt for username and password` tries to `input` username and `getpass.getpass` for password.
+
+#### `property`s (almost same as attributes)
+
+`ykpstools.user.User.IP`: str, gets IPv4 address in Local Area Network (LAN), in the format of `123.123.123.123`.
+
+`ykpstools.user.User.MAC`: str, gets MAC address of network card, in the format of `60:30:D4:00:00:00`.
